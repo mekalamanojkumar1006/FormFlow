@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Dynamic page title passed from server -->
+    <title><%= title %></title>
+    <style>
+        /* Basic CSS styling matching the form page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .success-icon {
+            text-align: center;
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #27ae60;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .data-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .data-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .data-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .data-label {
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-value {
+            color: #333;
+            font-size: 16px;
+            word-wrap: break-word;
+        }
+
+        .timestamp {
+            background: #e8f4f8;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 13px;
+            color: #555;
+            margin-top: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #ecf0f1;
+            color: #555;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Success icon -->
+        <div class="success-icon">✓</div>
+
+        <!-- Success heading -->
+        <h1>Form Submitted Successfully!</h1>
+        <p class="subtitle">Thank you for your submission. Here's what we received:</p>
+
+        <!-- Display submitted data -->
+        <div class="data-card">
+            <!-- Name -->
+            <div class="data-item">
+                <div class="data-label">Name</div>
+                <div class="data-value"><%= name %></div>
+            </div>
+
+            <!-- Email -->
+            <div class="data-item">
+                <div class="data-label">Email</div>
+                <div class="data-value"><%= email %></div>
+            </div>
+
+            <!-- Message -->
+            <div class="data-item">
+                <div class="data-label">Message</div>
+                <div class="data-value"><%= message %></div>
+            </div>
+        </div>
+
+        <!-- Timestamp -->
+        <div class="timestamp">
+            📅 Submitted on: <%= submittedAt %>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="button-group">
+            <a href="/" class="btn btn-primary">Submit Another Form</a>
+            <button onclick="window.print()" class="btn btn-secondary">Print This Page</button>
+        </div>
+    </div>
+</body>
+</html>
